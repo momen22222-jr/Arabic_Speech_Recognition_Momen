@@ -1,0 +1,4 @@
+split,recordings,speakers,total_hours,mean_duration_seconds
+test,55,3,0.062,4.0326545454545455
+train,232,18,0.256,3.969672413793104
+validation,13,2,0.017,4.6772307692307695

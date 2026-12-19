@@ -1,0 +1,17 @@
+{
+  "dataset_id": "MohamedRashad/common-voice-18-arabic",
+  "rows_selected": 300,
+  "successfully_processed": 300,
+  "failed_rows": 0,
+  "sample_rate_hz": 16000,
+  "channels": 1,
+  "feature_dimensions": 208,
+  "features": "40 MFCC means + 40 MFCC stds + 64 log-Mel means + 64 log-Mel stds",
+  "speaker_leakage_check": "passed",
+  "split_counts": {
+    "test": 55,
+    "train": 232,
+    "validation": 13
+  },
+  "split_note": "Group-based split approximates 80/10/10; speaker integrity takes priority over exact percentages."
+}

@@ -1,0 +1,21 @@
+{
+  "dataset_id": "MohamedRashad/common-voice-18-arabic",
+  "rows_in_run": 300,
+  "unique_speakers": 23,
+  "missing_speaker_ids": 0,
+  "missing_transcripts": 0,
+  "empty_transcripts": 0,
+  "columns": [
+    "client_id",
+    "path",
+    "sentence",
+    "up_votes",
+    "down_votes",
+    "age",
+    "gender",
+    "accent",
+    "locale",
+    "segment",
+    "variant"
+  ]
+}
