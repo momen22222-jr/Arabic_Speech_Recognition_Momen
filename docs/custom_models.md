@@ -38,7 +38,7 @@ tests in the final evaluation partly address this.
 
 ## Features (`feature_extraction.py`)
 All audio: Momen's preprocessing (mono, 16 kHz, peak-normalised), then leading/trailing silence
-trimmed (30 dB below peak). Framing as in Momen's features: 1024-sample FFT, 256-sample hop (16 ms).
+trimmed (15 dB below peak; 30 dB left room noise in microphone clips). Framing as in Momen's features: 1024-sample FFT, 256-sample hop (16 ms).
 
 | Model | Feature | Shape |
 |---|---|---|

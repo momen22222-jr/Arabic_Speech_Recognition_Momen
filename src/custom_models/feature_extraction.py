@@ -17,7 +17,7 @@ from src.preprocessing.feature_extraction import extract_features
 N_FFT, HOP = 1024, 256          # same framing as Momen's features
 N_MELS, CNN_FRAMES = 64, 160    # 160 hops of 16 ms = 2.56 s
 N_MFCC_SEQ = 13
-TRIM_DB = 30
+TRIM_DB = 15  # 30 kept room noise in mic clips, so they looked like the long Common Voice UNKNOWN clips
 
 
 def load_clip(audio, sample_rate=None) -> np.ndarray:

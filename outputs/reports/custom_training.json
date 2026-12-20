@@ -1,56 +1,56 @@
 {
   "svm": {
-    "train_time_s": 214.7258742999984,
+    "train_time_s": 77.73855700000422,
     "search_log": [
       {
         "kernel": "linear",
         "C": 0.01,
-        "val_accuracy": 0.8403669724770643
+        "val_accuracy": 0.8201834862385321
       },
       {
         "kernel": "linear",
         "C": 0.1,
-        "val_accuracy": 0.8715596330275229
+        "val_accuracy": 0.8642201834862385
       },
       {
         "kernel": "linear",
         "C": 1,
-        "val_accuracy": 0.8587155963302753
+        "val_accuracy": 0.8440366972477065
       },
       {
         "kernel": "linear",
         "C": 10,
-        "val_accuracy": 0.8293577981651377
+        "val_accuracy": 0.8073394495412844
       },
       {
         "kernel": "rbf",
         "C": 1,
         "gamma": "scale",
-        "val_accuracy": 0.9376146788990826
+        "val_accuracy": 0.9247706422018349
       },
       {
         "kernel": "rbf",
         "C": 1,
         "gamma": 0.001,
-        "val_accuracy": 0.8495412844036697
+        "val_accuracy": 0.8
       },
       {
         "kernel": "rbf",
         "C": 1,
         "gamma": 0.01,
-        "val_accuracy": 0.944954128440367
+        "val_accuracy": 0.9467889908256881
       },
       {
         "kernel": "rbf",
         "C": 10,
         "gamma": "scale",
-        "val_accuracy": 0.9394495412844037
+        "val_accuracy": 0.9302752293577982
       },
       {
         "kernel": "rbf",
         "C": 10,
         "gamma": 0.001,
-        "val_accuracy": 0.9174311926605505
+        "val_accuracy": 0.9027522935779817
       },
       {
         "kernel": "rbf",
@@ -62,7 +62,7 @@
         "kernel": "rbf",
         "C": 100,
         "gamma": "scale",
-        "val_accuracy": 0.9339449541284404
+        "val_accuracy": 0.9229357798165138
       },
       {
         "kernel": "rbf",
@@ -74,12 +74,12 @@
         "kernel": "rbf",
         "C": 100,
         "gamma": 0.01,
-        "val_accuracy": 0.9486238532110092
+        "val_accuracy": 0.9467889908256881
       }
     ],
     "chosen": {
       "kernel": "rbf",
-      "C": 100,
+      "C": 1,
       "gamma": 0.01
     },
     "epochs": 0,
@@ -106,7 +106,7 @@
     "parameters": null
   },
   "cnn": {
-    "train_time_s": 78.24759629999971,
+    "train_time_s": 210.66927959999884,
     "search_log": null,
     "chosen": {
       "channels": [
@@ -117,18 +117,18 @@
       ],
       "dropout": 0.3
     },
-    "epochs": 24,
+    "epochs": 40,
     "parameters": 106343
   },
   "lstm": {
-    "train_time_s": 447.7500411000001,
+    "train_time_s": 759.1097592000006,
     "search_log": null,
     "chosen": {
       "hidden": 128,
       "layers": 2,
       "dropout": 0.3
     },
-    "epochs": 19,
+    "epochs": 25,
     "parameters": 571911
   }
 }
