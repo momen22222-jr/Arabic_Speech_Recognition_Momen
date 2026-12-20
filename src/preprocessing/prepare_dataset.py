@@ -87,7 +87,10 @@ def run_pipeline(max_samples=None, seed=42):
             feat, mfcc, mel = extract_features(waveform, sr)
             feat_path = save_feature_arrays(mfcc, mel, FEATURES/f"{sample_id}.npz")
             rows.append({
-                "sample_id": sample_id, "audio_path": wav_path, "feature_path": feat_path,
+                # Paths relative to the project root so the manifest works on any machine.
+                "sample_id": sample_id,
+                "audio_path": Path(wav_path).relative_to(ROOT).as_posix(),
+                "feature_path": Path(feat_path).relative_to(ROOT).as_posix(),
                 "transcript": transcript, "client_id": row.get("client_id"),
                 "duration_seconds": duration, "sample_rate": sr, "num_samples": len(waveform),
                 "up_votes": row.get("up_votes"), "down_votes": row.get("down_votes"),
