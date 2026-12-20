@@ -76,7 +76,7 @@ Full dataset:
 ```bash
 python -m src.preprocessing.prepare_dataset
 ```
-The first run downloads the dataset and may take time. The full run processes the entire training split and writes one WAV plus one compressed feature file per successful recording. Start with 300 before attempting the full run.
+The first run downloads the dataset and may take time. The full run processes the entire training split (28,410 clips, about 10 minutes after a 2.7 GB download) plus Common Voice's official test split, and writes one WAV plus one compressed feature file per successful recording. Start with 300 before attempting the full run.
 
 ## 5. Outputs
 - `data/processed/manifest.csv`: processed audio paths (relative to the project root), normalized transcripts, speaker IDs, duration, split. Load it with `from src.preprocessing.dataset_loader import load_manifest; load_manifest("test")` to get absolute paths for the current machine.
@@ -115,6 +115,7 @@ pytest -q
 - Audio is converted to mono, resampled to 16 kHz, and peak-normalized.
 - Arabic transcripts are normalized by removing diacritics/tatweel/punctuation and standardizing common Alef and Alef Maqsura variants.
 - Speaker-aware GroupShuffleSplit targets approximately 80/10/10. Exact row proportions can vary because speakers are kept together. The script checks for speaker overlap.
+- Common Voice puts its few prolific speakers in its train split: all 28,410 clips there come from **23 speakers**, so our test split holds only 3 voices (22,182 / 1,672 / 4,556 clips; 18 / 2 / 3 speakers). The full run therefore also adds `official_test`: Common Voice's own test split, **973 speakers** who appear in no other split, at most 3 clips each. The pretrained models are scored on `official_test` (`run_pretrained_eval --split test` scores Momen's split instead), and the command test set takes its non-command speech from it. `python -m src.preprocessing.prepare_dataset --official-test-only` adds it to an existing manifest.
 - Missing speaker IDs are treated as unique rows, so speaker-level leakage cannot be ruled out for those rows.
 - Common Voice is general read speech, **not** a voice-command dataset. The command classifiers use a separate labelled command set (see [docs/custom_models.md](docs/custom_models.md)).
 - MFCC/log-Mel statistical vectors are useful for classical ML baselines; neural ASR systems typically use frame-level features or raw audio.

@@ -1,4 +1,4 @@
-"""Shared pieces for the pretrained ASR wrappers: audio input, device choice, result type."""
+ """Shared pieces for the pretrained ASR wrappers: audio input, device choice, result type."""
 from dataclasses import dataclass
 from pathlib import Path
 import time

@@ -87,13 +87,16 @@ async def synthesize(rows, concurrency=8):
     return failed
 
 
-# Per split, about one command class's size, so UNKNOWN does not swamp the 6 commands.
+# Per split, about one command class's size, so UNKNOWN does not swamp the 6 commands. The command
+# test set takes its Common Voice clips from the official test split, for many unseen voices.
 CV_UNKNOWN_PER_SPLIT = {"train": 315, "validation": 75, "test": 90}
+CV_SOURCE = {"train": "train", "validation": "validation", "official_test": "test"}
 
 
 def common_voice_unknowns():
     """A random sample of Momen's Common Voice clips as UNKNOWN, keeping his speaker-separated split."""
     cv = load_manifest()
+    cv = cv[cv.split.isin(CV_SOURCE)].assign(split=lambda d: d.split.map(CV_SOURCE))
     cv = pd.concat(g.sample(min(len(g), CV_UNKNOWN_PER_SPLIT[s]), random_state=42) for s, g in cv.groupby("split"))
     return [{"sample_id": r.sample_id, "audio_path": Path(r.audio_path).relative_to(ROOT).as_posix(),
              "label": UNKNOWN, "phrase": r.transcript, "voice": f"cv_{str(r.client_id)[:10]}",

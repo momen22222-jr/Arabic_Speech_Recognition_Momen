@@ -1,7 +1,7 @@
 {
   "dataset_id": "MohamedRashad/common-voice-18-arabic",
-  "rows_selected": 300,
-  "successfully_processed": 300,
+  "rows_selected": 28410,
+  "successfully_processed": 28410,
   "failed_rows": 0,
   "sample_rate_hz": 16000,
   "channels": 1,
@@ -9,9 +9,16 @@
   "features": "40 MFCC means + 40 MFCC stds + 64 log-Mel means + 64 log-Mel stds",
   "speaker_leakage_check": "passed",
   "split_counts": {
-    "test": 55,
-    "train": 232,
-    "validation": 13
+    "test": 4556,
+    "train": 22182,
+    "validation": 1672
   },
-  "split_note": "Group-based split approximates 80/10/10; speaker integrity takes priority over exact percentages."
+  "split_note": "Group-based split approximates 80/10/10; speaker integrity takes priority over exact percentages.",
+  "official_test": {
+    "rows_selected": 2451,
+    "successfully_processed": 2451,
+    "speakers": 973,
+    "max_clips_per_speaker": 3,
+    "note": "Common Voice 18 test split; speakers disjoint from every other split"
+  }
 }

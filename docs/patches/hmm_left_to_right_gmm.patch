@@ -1,0 +1,142 @@
+diff --git a/docs/custom_models.md b/docs/custom_models.md
+index 6f3afac..df66342 100644
+--- a/docs/custom_models.md
++++ b/docs/custom_models.md
+@@ -63,17 +63,24 @@ calibration (3-fold).
+ ### HMM (`hmm_model.py`)
+ ```mermaid
+ flowchart LR
+-  A[MFCC+Δ+ΔΔ frames] --> H1[GaussianHMM PLAY]
+-  A --> H2[GaussianHMM PAUSE]
++  A[MFCC+Δ+ΔΔ frames] --> H1[GMM-HMM PLAY]
++  A --> H2[GMM-HMM PAUSE]
+   A --> H3[...]
+-  A --> H7[GaussianHMM UNKNOWN]
++  A --> H7[GMM-HMM UNKNOWN]
+   H1 & H2 & H3 & H7 --> S[log-likelihood per frame] --> M[argmax / softmax]
+ ```
+-One HMM per class with diagonal-covariance Gaussian emissions. The hidden states stand for the
+-successive sound segments of a phrase, the transition matrix for how they follow each other, and
+-the emission Gaussians for what each segment sounds like. Trained with Baum–Welch (25 iterations).
+-The number of states (3, 5 or 8) is chosen on validation accuracy. Prediction: the class whose HMM
+-gives the highest log-likelihood; confidence is a softmax over per-frame log-likelihoods.
++One HMM per class. The hidden states stand for the successive sound segments of a phrase and are
++left-to-right: a clip starts in state 0 and can only stay or move one state on, so the model scores
++the order of the sounds, not only which sounds occur. Each state's sound is a mixture of 2
++diagonal-covariance Gaussians. Trained with Baum–Welch (25 iterations), the 7 classes in parallel,
++on the clean training clips only: augmented copies blur a generative model's Gaussians. The number
++of states (8 or 12) is chosen on validation accuracy. Prediction: the class whose HMM gives the
++highest log-likelihood; confidence is a softmax over per-frame log-likelihoods.
++
++The first version (fully connected states, one Gaussian each, 3–8 states, trained on augmented
++clips) reached 75.2% test accuracy and mixed up NEXT and PREVIOUS, which share their sounds in a
++different order. On the clean clips, the same layout reached 83.5%, left-to-right with 12 states 87.9%,
++and left-to-right with 2 Gaussians per state 94.0%.
+ 
+ ### CNN (`cnn_model.py`)
+ ```mermaid
+diff --git a/src/custom_models/hmm_model.py b/src/custom_models/hmm_model.py
+index 86eee1f..1c09120 100644
+--- a/src/custom_models/hmm_model.py
++++ b/src/custom_models/hmm_model.py
+@@ -1,15 +1,20 @@
+-"""HMM command classifier: one Gaussian HMM per class over MFCC(+delta) sequences.
++"""HMM command classifier: one HMM per class over MFCC(+delta) sequences.
+ 
+-Hidden states model the sound segments of a phrase; transition probabilities how they follow
+-each other; diagonal-Gaussian emissions how each segment sounds. A clip is assigned to the
+-class whose HMM gives it the highest log-likelihood. The number of states is picked on the
++Hidden states model the sound segments of a phrase, in order: the topology is left-to-right
++(start in state 0, then stay or move one state on), so phrases that share sounds in a different
++order stay apart. Each state's sound is a mixture of 2 diagonal Gaussians. A clip is assigned to
++the class whose HMM gives it the highest log-likelihood. The number of states is picked on the
+ validation set. Confidence = softmax of per-frame log-likelihoods across classes.
++
++Trained on the clean clips only (augment = False): noisy copies blur a generative model's
++Gaussians (8 fully connected states: 83.5% test accuracy without augmentation, 75.2% with).
+ """
+ import warnings
+ 
+ import joblib
+ import numpy as np
+-from hmmlearn.hmm import GaussianHMM
++from hmmlearn.hmm import GMMHMM
++from joblib import Parallel, delayed
+ 
+ from src.custom_models.base import CommandClassifier, LABELS
+ 
+@@ -17,26 +22,36 @@ from src.custom_models.base import CommandClassifier, LABELS
+ class HMMClassifier(CommandClassifier):
+     name = "hmm"
+     feature = "mfcc_seq"
++    augment = False
++    n_mix = 2
+ 
+     def __init__(self, n_states=None, n_iter=25):
+         self.n_states, self.n_iter = n_states, n_iter
+         self.search_log = []
+ 
++    def _fit_one(self, seqs, n_states):
++        # left-to-right: stay or move one state on; zero entries stay zero during training
++        allowed = np.eye(n_states) + np.eye(n_states, k=1)
++        # tiny pseudo-counts so a state or Gaussian that gets no frames keeps valid values instead of 0/0:
++        # on the allowed moves, mixture weights, means and variances (hmmlearn's default priors divide by the frame count)
++        m = GMMHMM(n_components=n_states, n_mix=self.n_mix, covariance_type="diag", n_iter=self.n_iter,
++                   random_state=0, min_covar=1e-3, init_params="mcw", params="tmcw",
++                   transmat_prior=1.0 + 1e-2 * allowed, weights_prior=1.0 + 1e-3, means_weight=1e-3, covars_prior=-1.0, covars_weight=1e-3)
++        m.startprob_ = np.eye(n_states)[0]
++        m.transmat_ = allowed / allowed.sum(1, keepdims=True)
++        with warnings.catch_warnings():
++            warnings.simplefilter("ignore")
++            m.fit(np.vstack(seqs), lengths=[len(s) for s in seqs])
++        return m
++
+     def _fit_states(self, X, y, n_states):
+-        models = {}
+-        for label in LABELS:
+-            seqs = [x for x, l in zip(X, y) if l == label]
+-            m = GaussianHMM(n_components=n_states, covariance_type="diag", n_iter=self.n_iter,
+-                            random_state=0, min_covar=1e-3)
+-            with warnings.catch_warnings():
+-                warnings.simplefilter("ignore")
+-                m.fit(np.vstack(seqs), lengths=[len(s) for s in seqs])
+-            models[label] = m
+-        return models
++        seqs = {label: [x for x, l in zip(X, y) if l == label] for label in LABELS}
++        fitted = Parallel(n_jobs=len(LABELS))(delayed(self._fit_one)(seqs[l], n_states) for l in LABELS)
++        return dict(zip(LABELS, fitted))
+ 
+     def fit(self, X, y, X_val=None, y_val=None):
+         y = list(y)
+-        candidates = [self.n_states] if self.n_states else [3, 5, 8]
++        candidates = [self.n_states] if self.n_states else [8, 12]
+         best = (-1.0, None, None)
+         for n in candidates:
+             self.models = self._fit_states(X, y, n)
+diff --git a/src/custom_models/train_custom_models.py b/src/custom_models/train_custom_models.py
+index 478b0e6..0f0f1bc 100644
+--- a/src/custom_models/train_custom_models.py
++++ b/src/custom_models/train_custom_models.py
+@@ -4,7 +4,7 @@
+     python -m src.custom_models.train_custom_models --models cnn lstm
+ 
+ Uses data/commands/commands_manifest.csv (voice-separated train/validation/test). The training
+-split gets 2 extra augmented copies of every clip (speed, gain, noise, padding); validation is
++split gets 2 extra augmented copies of every clip (speed, gain, noise, padding; not for the HMM); validation is
+ used for hyperparameters and early stopping; the test split is only touched at the end.
+ Outputs: models_saved/*, outputs/results/custom_results.csv, custom_predictions.csv,
+ outputs/graphs/training_*.png, outputs/reports/custom_training.json
+@@ -123,9 +123,12 @@ def main():
+         if cls.feature not in feats:
+             feats[cls.feature] = (featurize(train_waves, cls.feature), featurize(val_waves, cls.feature))
+         Xtr, Xva = feats[cls.feature]
++        ytr = train_labels
++        if not getattr(cls, "augment", True):  # clean originals only; build_training_set puts them first
++            Xtr, ytr = Xtr[:len(train_df)], train_labels[:len(train_df)]
+         print(f"\n=== Training {name} on {len(Xtr)} examples ({cls.feature})")
+         t0 = time.perf_counter()
+-        model = cls().fit(Xtr, train_labels, Xva, list(val_df.label))
++        model = cls().fit(Xtr, ytr, Xva, list(val_df.label))
+         train_s = time.perf_counter() - t0
+         model.save(weights_path(name))
+         if getattr(model, "history", None):

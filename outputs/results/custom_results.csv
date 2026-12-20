@@ -1,0 +1,5 @@
+model,samples,accuracy_percent,precision_macro_percent,recall_macro_percent,f1_macro_percent,mean_inference_ms,train_time_s
+svm,654,94.5,94.29,94.41,94.33,27.28,214.7
+hmm,654,75.23,78.37,76.4,76.23,4.75,1660.0
+cnn,654,94.95,94.63,95.46,94.93,3.68,78.2
+lstm,654,100.0,100.0,100.0,100.0,21.46,447.8

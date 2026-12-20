@@ -69,12 +69,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=available_models(), choices=available_models())
     ap.add_argument("--checkpoint", default=None, help="Override the checkpoint (only with one model).")
+    ap.add_argument("--split", default="official_test",
+                    help="official_test (Common Voice's own test split, 973 speakers) or test (Momen's split).")
     a = ap.parse_args()
     if a.checkpoint and len(a.models) != 1:
         ap.error("--checkpoint needs exactly one model in --models")
 
-    clips = load_manifest("test")
-    print(f"{len(clips)} clips from the test split")
+    clips = load_manifest(a.split)
+    print(f"{len(clips)} clips from the {a.split} split")
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     results = None
