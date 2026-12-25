@@ -1,0 +1,9 @@
+model,type,accuracy_clean_percent,precision_macro_percent,recall_macro_percent,f1_macro_percent,mean_inference_ms,p95_inference_ms,accuracy_snr0_percent,accuracy_snr10_percent,cv_wer_percent,cv_cer_percent
+whisper,pretrained,77.98,90.91,74.62,78.85,390.0,595.0,40.52,57.19,44.51,18.12
+wav2vec2,pretrained,90.06,94.21,89.75,91.44,38.3,80.8,44.34,78.75,26.14,7.91
+hubert,pretrained,65.44,89.52,61.95,69.07,34.8,81.9,24.01,37.31,111.07,25.13
+xlsr,pretrained,85.47,93.05,85.11,87.79,35.2,83.1,51.99,79.05,33.58,9.66
+svm,custom,94.04,94.61,93.33,93.87,10.7,14.0,20.49,32.72,,
+hmm,custom,74.16,80.76,73.06,74.88,8.6,12.2,49.24,60.4,,
+cnn,custom,97.55,97.4,97.89,97.62,8.2,15.6,65.44,85.93,,
+lstm,custom,99.85,99.84,99.9,99.87,30.4,60.2,81.65,98.32,,

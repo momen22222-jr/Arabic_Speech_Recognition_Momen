@@ -1,0 +1,5 @@
+model,checkpoint,device,samples,wer_percent,cer_percent,exact_match_percent,mean_inference_ms,median_inference_ms,real_time_factor,load_time_s
+whisper (whisper-small),openai/whisper-small,cuda,2451,44.51,18.12,18.52,1235.2,531.1,0.2834,11.9
+wav2vec2 (wav2vec2-large-xlsr-53-arabic),jonatasgrosman/wav2vec2-large-xlsr-53-arabic,cuda,2451,26.14,7.91,37.86,130.9,128.8,0.03,7.6
+hubert (exp_w2v2t_ar_hubert_s290),jonatasgrosman/exp_w2v2t_ar_hubert_s290,cuda,2451,111.07,25.13,7.22,132.7,130.0,0.0304,7.0
+xlsr (wav2vec2-xls-r-300m-arabic),AndrewMcDowell/wav2vec2-xls-r-300m-arabic,cuda,2451,33.58,9.66,25.95,132.2,129.7,0.0303,10.1

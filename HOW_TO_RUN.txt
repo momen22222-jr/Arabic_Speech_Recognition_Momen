@@ -1,0 +1,72 @@
+ARABIC SPEECH RECOGNITION - HOW TO RUN (Windows)
+
+You need Python 3.12 and an internet connection for the first setup.
+Unzip the project, open PowerShell in the folder that contains main.py,
+and run the commands one at a time.
+
+
+FIRST TIME ONLY: SETUP
+
+1. Create the Python environment:
+
+   py -3.12 -m venv .venv
+
+2. Install the main, window and microphone packages:
+
+   .venv\Scripts\python.exe -m pip install -r requirements.txt -r app\requirements.txt
+
+3. Install PyTorch. Run ONE of these:
+
+   With an NVIDIA graphics card:
+   .venv\Scripts\python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+
+   Without one (the pretrained models will be slower):
+   .venv\Scripts\python.exe -m pip install torch torchaudio
+
+4. Install the model packages:
+
+   .venv\Scripts\python.exe -m pip install -r requirements-models.txt
+
+
+RUN THE APP
+
+Normal start (each model loads when you first select it):
+
+   .venv\Scripts\python.exe main.py
+
+For a presentation (loads all 8 models first, then switching is immediate):
+
+   .venv\Scripts\python.exe main.py --preload
+
+
+DOWNLOAD THE DATASET (OPTIONAL)
+
+The app does not need the dataset. Get it only to retrain the custom models
+or to run the evaluation again. Finish the setup above first.
+
+1. Download and prepare Common Voice 18 Arabic (about 2.7 GB to download;
+   have 10 to 20 GB free):
+
+   .venv\Scripts\python.exe -m src.preprocessing.prepare_dataset
+
+   Do not add "--max-samples 300" (the quick test in README.md): it replaces
+   the full list of clips that comes with the project with a 300-clip list.
+
+2. Create the voice-command clips the custom models learn from. They are
+   generated speech, not a download, but this needs internet. Run step 1 first:
+
+   .venv\Scripts\python.exe -m src.custom_models.generate_command_dataset
+
+   If it stops part-way, run it again: it skips the clips it already made.
+
+
+GOOD TO KNOW
+
+- The four custom models (LSTM, CNN, SVM, HMM) are included in the zip.
+- The four pretrained models (Whisper, Wav2Vec 2.0, HuBERT, XLS-R) download
+  from the internet the first time each one is used. The first --preload
+  downloads all four, so do it well before a presentation.
+- After that, start with --preload a few minutes early and wait for the message
+  "All 8 models loaded: switching is immediate."
+- If you see "No Python at ...", Python was moved or removed. Install
+  Python 3.12, delete the .venv folder and repeat the setup.

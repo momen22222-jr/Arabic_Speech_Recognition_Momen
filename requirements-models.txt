@@ -1,0 +1,9 @@
+# Extra packages for the models, on top of requirements.txt (Python 3.12).
+# 1) PyTorch, matching your hardware (https://pytorch.org/get-started/locally/):
+#    NVIDIA GPU (Windows/Linux): pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+#    macOS / CPU only:           pip install torch torchaudio
+# 2) pip install -r requirements-models.txt
+transformers>=4.56,<5     # pretrained Whisper / Wav2Vec 2.0 / HuBERT / XLS-R (Abdelaziz)
+accelerate>=1.0
+hmmlearn>=0.3             # HMM classifier (Moaz)
+edge-tts>=7.0             # TTS command dataset generation (Moaz), needs internet

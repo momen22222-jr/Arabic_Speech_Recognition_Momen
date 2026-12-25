@@ -1,0 +1,134 @@
+{
+  "svm": {
+    "train_time_s": 77.73855700000422,
+    "search_log": [
+      {
+        "kernel": "linear",
+        "C": 0.01,
+        "val_accuracy": 0.8201834862385321
+      },
+      {
+        "kernel": "linear",
+        "C": 0.1,
+        "val_accuracy": 0.8642201834862385
+      },
+      {
+        "kernel": "linear",
+        "C": 1,
+        "val_accuracy": 0.8440366972477065
+      },
+      {
+        "kernel": "linear",
+        "C": 10,
+        "val_accuracy": 0.8073394495412844
+      },
+      {
+        "kernel": "rbf",
+        "C": 1,
+        "gamma": "scale",
+        "val_accuracy": 0.9247706422018349
+      },
+      {
+        "kernel": "rbf",
+        "C": 1,
+        "gamma": 0.001,
+        "val_accuracy": 0.8
+      },
+      {
+        "kernel": "rbf",
+        "C": 1,
+        "gamma": 0.01,
+        "val_accuracy": 0.9467889908256881
+      },
+      {
+        "kernel": "rbf",
+        "C": 10,
+        "gamma": "scale",
+        "val_accuracy": 0.9302752293577982
+      },
+      {
+        "kernel": "rbf",
+        "C": 10,
+        "gamma": 0.001,
+        "val_accuracy": 0.9027522935779817
+      },
+      {
+        "kernel": "rbf",
+        "C": 10,
+        "gamma": 0.01,
+        "val_accuracy": 0.9467889908256881
+      },
+      {
+        "kernel": "rbf",
+        "C": 100,
+        "gamma": "scale",
+        "val_accuracy": 0.9229357798165138
+      },
+      {
+        "kernel": "rbf",
+        "C": 100,
+        "gamma": 0.001,
+        "val_accuracy": 0.9119266055045872
+      },
+      {
+        "kernel": "rbf",
+        "C": 100,
+        "gamma": 0.01,
+        "val_accuracy": 0.9467889908256881
+      }
+    ],
+    "chosen": {
+      "kernel": "rbf",
+      "C": 1,
+      "gamma": 0.01
+    },
+    "epochs": 0,
+    "parameters": null
+  },
+  "hmm": {
+    "train_time_s": 1660.0300604999993,
+    "search_log": [
+      {
+        "n_states": 3,
+        "val_accuracy": 0.673394495412844
+      },
+      {
+        "n_states": 5,
+        "val_accuracy": 0.689908256880734
+      },
+      {
+        "n_states": 8,
+        "val_accuracy": 0.7871559633027523
+      }
+    ],
+    "chosen": 8,
+    "epochs": 0,
+    "parameters": null
+  },
+  "cnn": {
+    "train_time_s": 210.66927959999884,
+    "search_log": null,
+    "chosen": {
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "dropout": 0.3
+    },
+    "epochs": 40,
+    "parameters": 106343
+  },
+  "lstm": {
+    "train_time_s": 759.1097592000006,
+    "search_log": null,
+    "chosen": {
+      "hidden": 128,
+      "layers": 2,
+      "dropout": 0.3
+    },
+    "epochs": 25,
+    "parameters": 571911
+  }
+}

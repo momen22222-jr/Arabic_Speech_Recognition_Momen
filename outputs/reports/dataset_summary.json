@@ -1,6 +1,6 @@
 {
   "dataset_id": "MohamedRashad/common-voice-18-arabic",
-  "rows_in_run": 300,
+  "rows_in_run": 28410,
   "unique_speakers": 23,
   "missing_speaker_ids": 0,
   "missing_transcripts": 0,

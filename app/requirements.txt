@@ -1,0 +1,7 @@
+# GUI and microphone (Reem's part), on top of the main requirements.txt
+customtkinter>=5.2
+sounddevice>=0.5
+
+# Optional, Linux only: correct right-to-left display of Arabic in Tk
+arabic-reshaper>=3.0
+python-bidi>=0.4

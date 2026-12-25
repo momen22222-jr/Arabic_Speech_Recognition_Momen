@@ -26,3 +26,14 @@ def test_feature_extraction_shapes_and_finite():
 def test_metrics_perfect_match():
     m=calculate_metrics(["مرحبا بالعالم"],["مرحبا بالعالم"])
     assert m["wer_percent"]==0 and m["cer_percent"]==0 and m["exact_match_percent"]==100
+
+def test_manifest_paths_are_portable():
+    from pathlib import Path
+    import pandas as pd
+    from src.preprocessing.dataset_loader import MANIFEST, load_manifest
+    raw = pd.read_csv(MANIFEST)
+    assert not any(Path(p).is_absolute() for p in raw.audio_path)
+    test = load_manifest("test")
+    assert len(test) and set(test.split) == {"test"}
+    assert all(Path(p).exists() for p in test.audio_path)
+    assert all(Path(p).exists() for p in test.feature_path)
