@@ -73,7 +73,7 @@ Egyptian conversational corpus) can be used with `load_model("hubert", checkpoin
 ## Evaluation
 
 ```powershell
-python -m src.models.run_pretrained_eval            # all four on Momen's Common Voice test split
+python -m src.models.run_pretrained_eval            # all four on Common Voice's official test split (--split test: Momen's split)
 python -m src.models.run_pretrained_eval --models whisper --checkpoint openai/whisper-large-v3-turbo
 ```
 Writes `outputs/results/pretrained_predictions.csv` (one row per clip, in the column format of
@@ -82,13 +82,17 @@ mean/median inference time, real-time factor, load time). Timing excludes file l
 includes feature extraction, the model, and decoding; GPU work is synchronised before the clock
 stops, and the first clip is a warm-up that is not counted.
 
+**Results** on the official test split (2,451 clips, 973 speakers): Wav2Vec 2.0 26.14 % WER, XLS-R
+33.58 %, Whisper 44.51 %, HuBERT 111.07 % (word splitting, see above). Full table:
+`docs/final_evaluation_report.md`.
+
 **Caveat: possible test-set overlap.** The three CTC checkpoints were fine-tuned on Common Voice
-6.1/7.0 Arabic. Momen's test split comes from the Common Voice 18 *train* split, which contains
-the older releases' recordings, and Common Voice reuses sentences across speakers. Some test clips
-or sentences may have been seen in fine-tuning, so their WER here is likely optimistic compared
-with new speech. The Wav2Vec 2.0 checkpoint's 4.4 % WER here, against 39.6 % on its own published
-Common Voice test set, strongly suggests exactly that. Whisper's training data is not published. The command-recognition evaluation
-(`docs/final_evaluation_report.md`) uses audio none of the models has seen.
+6.1/7.0 Arabic. An earlier evaluation used Momen's test split, which comes from the Common Voice 18
+*train* split and so contains the older releases' recordings. Wav2Vec 2.0 scored 4.42 % WER there,
+against 39.6 % on its own published Common Voice test set, so it had probably heard some of the
+clips. The official test split has different speakers and avoids most of this, but Common Voice
+reuses sentences across speakers, so some may still have been seen. Whisper's training data is not
+published.
 
 ## Tests
 `tests/test_pretrained_models.py`: fast tests (registry, typed audio errors, resampling, and the
